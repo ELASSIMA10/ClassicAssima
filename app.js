@@ -24,7 +24,6 @@ const durationEl = document.getElementById('duration');
 const trackTitle = document.getElementById('trackTitle');
 const trackArtist = document.getElementById('trackArtist');
 const albumArtContainer = document.querySelector('.album-art-container');
-const audioUpload = document.getElementById('audioUpload');
 const playlistEl = document.getElementById('playlist');
 
 const playSvg = '<path d="M8 5v14l11-7z"/>';
@@ -173,26 +172,6 @@ loopBtn.addEventListener('click', () => {
     isLooping = !isLooping;
     loopBtn.style.opacity = isLooping ? '1' : '0.5';
     loopBtn.style.color = isLooping ? '#f43f5e' : '';
-});
-
-audioUpload.addEventListener('change', (e) => {
-    const newFiles = Array.from(e.target.files);
-    if (newFiles.length > 0) {
-        const newTracks = newFiles.map(file => ({
-            name: file.name.replace(/\.[^/.]+$/, ""),
-            url: URL.createObjectURL(file),
-            isFile: true
-        }));
-        if (tracks.length === 1 && !tracks[0].isFile && tracks[0].url === "Medina d'alger.mp3") {
-            tracks = [...newTracks];
-            currentTrackIndex = 0;
-        } else {
-            tracks = [...tracks, ...newTracks];
-        }
-        renderPlaylist();
-        isPlaying = true;
-        loadTrack(currentTrackIndex);
-    }
 });
 
 function updateMediaSession() {

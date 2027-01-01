@@ -390,37 +390,3 @@ button svg {
     transform: translateY(2px);
     box-shadow: 0 5px 15px rgba(220, 38, 38, 0.5);
 }
-
-.file-loader {
-    margin-top: auto;
-    width: 100%;
-    flex-shrink: 0;
-}
-
-#audioUpload {
-    display: none;
-}
-
-.upload-btn {
-    display: block;
-    width: 100%;
-    padding: 16px;
-    background: rgba(220, 38, 38, 0.1);
-    border: 2px dashed rgba(220, 38, 38, 0.4);
-    border-radius: 15px;
-    text-align: center;
-    color: var(--primary);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.95rem;
-}
-
-.upload-btn:hover {
-    background: rgba(220, 38, 38, 0.25);
-    color: var(--text-main);
-    border-color: var(--primary);
-    box-shadow: 0 5px 20px rgba(220, 38, 38, 0.3);
-}
