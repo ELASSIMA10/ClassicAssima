@@ -125,55 +125,6 @@ body::before {
     line-height: 1;
 }
 
-.status-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #e4e4e7;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border-subtle);
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--amber);
-    flex-shrink: 0;
-}
-
-.status-badge.ready .status-dot {
-    background: var(--green);
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
-}
-
-.status-badge.offline .status-dot {
-    background: #38bdf8;
-    box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
-}
-
-.track-count-badge {
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--primary-bright);
-    background: var(--primary-soft);
-    border: 1px solid var(--primary-border);
-}
-
 .large-playlist-container {
     flex: 1;
     display: flex;
@@ -745,14 +696,8 @@ button {
         line-height: 1;
     }
 
-    .site-header .logo-text-main {
-        display: none;
-    }
-
     .site-header {
-        padding-bottom: 12px;
-        margin-bottom: 12px;
-        gap: 8px;
+        display: none;
     }
 
     .logo-classic {

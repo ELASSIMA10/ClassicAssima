@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Classic Assima</title>
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="stylesheet" href="style.css?v=31">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Graduate&family=Alex+Brush&display=swap" rel="stylesheet">
     <link rel="manifest" href="manifest_v30.json">
     <meta name="theme-color" content="#09090b">
@@ -23,13 +23,6 @@
                 <div class="logo-text-main">
                     <span class="logo-classic">CLASS1C</span>
                     <span class="logo-assima">El Assima</span>
-                </div>
-                <div class="status-row">
-                    <span id="offlineBadge" class="status-badge">
-                        <span class="status-dot"></span>
-                        <span id="offlineText">Chargement…</span>
-                    </span>
-                    <span class="track-count-badge" id="trackCountBadge">5 titres</span>
                 </div>
             </header>
 
@@ -113,7 +106,7 @@
                 }
             });
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw_v30.js?v=30', { updateViaCache: 'none' })
+                navigator.serviceWorker.register('./sw_v30.js?v=31', { updateViaCache: 'none' })
                 .then(registration => {
                     registration.update().catch(() => {});
                     return navigator.serviceWorker.ready;
@@ -127,6 +120,6 @@
             });
         }
     </script>
-    <script src="app.js?v=30"></script>
+    <script src="app.js?v=31"></script>
 </body>
 </html>

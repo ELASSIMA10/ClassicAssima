@@ -1,12 +1,12 @@
-const SHELL_CACHE = 'classic-el-assima-shell-v30';
+const SHELL_CACHE = 'classic-el-assima-shell-v31';
 // Conserve le même cache audio pour éviter de retélécharger les 5 MP3
 const AUDIO_CACHE = 'classic-el-assima-audio-v28';
 
 const APP_SHELL = [
   './',
   './index.html',
-  './style.css?v=30',
-  './app.js?v=30',
+  './style.css?v=31',
+  './app.js?v=31',
   './manifest_v30.json',
   './images.png',
   './bg.jpeg',

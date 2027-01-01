@@ -33,12 +33,9 @@ const durationEl = document.getElementById('duration');
 const trackTitle = document.getElementById('trackTitle');
 const trackArtist = document.getElementById('trackArtist');
 const trackIndexLabel = document.getElementById('trackIndexLabel');
-const trackCountBadge = document.getElementById('trackCountBadge');
 const nowPlayingPill = document.getElementById('nowPlayingPill');
 const albumArtContainer = document.getElementById('albumArtContainer');
 const playlistEl = document.getElementById('playlist');
-const offlineBadge = document.getElementById('offlineBadge');
-const offlineText = document.getElementById('offlineText');
 
 const playSvg = '<path d="M8 5v14l11-7z"/>';
 const pauseSvg = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
@@ -134,7 +131,6 @@ function formatTime(seconds) {
 
 function renderPlaylist() {
     playlistEl.innerHTML = '';
-    trackCountBadge.textContent = `${tracks.length} titre${tracks.length > 1 ? 's' : ''}`;
 
     if (tracks.length === 0) {
         playlistEl.innerHTML = '<li class="playlist-empty">Aucune musique chargée</li>';
@@ -313,33 +309,15 @@ function updateMediaSession() {
     }
 }
 
-// Statut hors-ligne + indicateur par chanson
+// Indicateur discret (coche verte) par chanson déjà disponible hors-ligne
 async function refreshOfflineStatus() {
-    if (!('caches' in window)) {
-        offlineBadge.classList.remove('ready', 'offline');
-        offlineText.textContent = navigator.onLine ? 'En ligne' : 'Hors-ligne';
-        return;
-    }
+    if (!('caches' in window)) return;
     try {
         const cache = await caches.open(AUDIO_CACHE);
         cachedTrackUrls.clear();
         for (const track of tracks) {
             const match = await cache.match(new Request(track.url), { ignoreSearch: true });
             if (match) cachedTrackUrls.add(track.url);
-        }
-
-        const cachedCount = cachedTrackUrls.size;
-        const total = tracks.length;
-        offlineBadge.classList.remove('ready', 'offline');
-
-        if (!navigator.onLine) {
-            offlineBadge.classList.add('offline');
-            offlineText.textContent = `Hors-ligne • ${cachedCount}/${total} prêtes`;
-        } else if (cachedCount === total) {
-            offlineBadge.classList.add('ready');
-            offlineText.textContent = `Prêt hors-ligne (${cachedCount}/${total})`;
-        } else {
-            offlineText.textContent = `Mise en cache (${cachedCount}/${total})…`;
         }
 
         const items = playlistEl.querySelectorAll('li[data-index]');
@@ -349,7 +327,7 @@ async function refreshOfflineStatus() {
             if (icon) icon.classList.toggle('cached', cachedTrackUrls.has(tracks[idx].url));
         });
     } catch {
-        offlineText.textContent = navigator.onLine ? 'En ligne' : 'Hors-ligne';
+        // Ignore silencieux si le cache est indisponible
     }
 }
 
