@@ -2,78 +2,109 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Classic Assima</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Graduate&family=Alex+Brush&display=swap" rel="stylesheet">
-    <link rel="manifest" href="manifest_v29.json">
+    <link rel="stylesheet" href="style.css?v=30">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Graduate&family=Alex+Brush&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest_v30.json">
+    <meta name="theme-color" content="#09090b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Assima">
-    <link rel="apple-touch-icon" href="bg.jpeg?v=29">
+    <link rel="apple-touch-icon" href="bg.jpeg?v=30">
 </head>
 <body>
+    <div class="bg-glow"></div>
+
     <div class="app-layout">
-        
-        <!-- GAUCHE : Playlist Centrale -->
+        <!-- PLAYLIST -->
         <main class="content-area">
             <header class="site-header">
                 <div class="logo-text-main">
                     <span class="logo-classic">CLASS1C</span>
                     <span class="logo-assima">El Assima</span>
                 </div>
+                <div class="status-row">
+                    <span id="offlineBadge" class="status-badge">
+                        <span class="status-dot"></span>
+                        <span id="offlineText">Chargement…</span>
+                    </span>
+                    <span class="track-count-badge" id="trackCountBadge">5 titres</span>
+                </div>
             </header>
 
-            <div class="large-playlist-container">
-                <h2 class="large-playlist-title">🎵 Playlist Officielle</h2>
+            <section class="large-playlist-container" aria-label="Playlist">
+                <div class="playlist-header">
+                    <h2 class="large-playlist-title">Playlist Officielle</h2>
+                    <span class="playlist-hint">Touchez un titre pour écouter</span>
+                </div>
                 <ul id="playlist" class="playlist large-playlist">
-                    <li class="playlist-empty">Aucune musique chargée</li>
+                    <li class="playlist-empty">Chargement de la playlist…</li>
                 </ul>
-            </div>
+            </section>
         </main>
 
-        <!-- DROITE : Le Lecteur de Musique -->
+        <!-- LECTEUR AUDIO -->
         <aside class="sidebar-player">
             <div class="player-container">
-                <div class="album-art-container">
+                <div class="mobile-brand" aria-hidden="true">
+                    <span class="mobile-classic">CLASS1C</span>
+                    <span class="mobile-assima">El Assima</span>
+                </div>
+                <div class="player-top-meta">
+                    <span class="now-playing-pill" id="nowPlayingPill">En pause</span>
+                    <span class="track-index-label" id="trackIndexLabel">1 / 5</span>
+                </div>
+
+                <div class="album-art-container" id="albumArtContainer">
                     <div class="album-art" id="albumArt">
-                        <div class="music-note">🎵</div>
+                        <div class="vinyl-center"></div>
                     </div>
                 </div>
 
                 <div class="track-info">
-                    <h1 id="trackTitle">Sélectionnez une musique</h1>
-                    <p id="trackArtist">Classic Assima</p>
+                    <h1 id="trackTitle">Medina d'Alger</h1>
+                    <p id="trackArtist">El Assima</p>
                 </div>
 
-                <div class="progress-container">
-                    <span id="currentTime">0:00</span>
-                    <input type="range" id="progressBar" min="0" max="100" value="0">
-                    <span id="duration">0:00</span>
+                <div class="progress-wrapper">
+                    <input type="range" id="progressBar" min="0" max="100" value="0" step="0.1" aria-label="Progression">
+                    <div class="time-row">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
                 </div>
 
                 <div class="controls">
-                    <button class="btn-control" id="loopBtn" title="Boucler la chanson">
-                        <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+                    <button class="btn-control btn-secondary" id="shuffleBtn" title="Lecture aléatoire" aria-label="Lecture aléatoire">
+                        <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
                     </button>
-                    <button class="btn-control" id="prevBtn">
+                    <button class="btn-control" id="prevBtn" title="Piste précédente" aria-label="Piste précédente">
                         <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
                     </button>
-                    <button class="btn-play" id="playBtn">
+                    <button class="btn-play" id="playBtn" title="Lecture / Pause" aria-label="Lecture / Pause">
                         <svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
                     </button>
-                    <button class="btn-control" id="nextBtn">
+                    <button class="btn-control" id="nextBtn" title="Piste suivante" aria-label="Piste suivante">
                         <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
                     </button>
+                    <button class="btn-control btn-secondary" id="loopBtn" title="Répéter la chanson" aria-label="Répéter la chanson">
+                        <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                    </button>
+                </div>
+
+                <div class="volume-row">
+                    <button class="btn-mute" id="muteBtn" title="Couper / Rétablir le son" aria-label="Son">
+                        <svg viewBox="0 0 24 24" id="volumeIcon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                    </button>
+                    <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="1" aria-label="Volume">
                 </div>
             </div>
         </aside>
-
     </div>
 
-    <!-- Élément audio masqué -->
     <audio id="mainAudio" playsinline preload="auto"></audio>
-    
+
     <script>
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -82,18 +113,20 @@
                 }
             });
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw_v29.js?v=29')
-                .then(() => navigator.serviceWorker.ready)
+                navigator.serviceWorker.register('./sw_v30.js?v=30', { updateViaCache: 'none' })
+                .then(registration => {
+                    registration.update().catch(() => {});
+                    return navigator.serviceWorker.ready;
+                })
                 .then(registration => {
                     if (registration.active && navigator.onLine) {
                         registration.active.postMessage('CACHE_AUDIO');
                     }
-                    console.log('SW registered');
                 })
                 .catch(err => console.log('SW failed', err));
             });
         }
     </script>
-    <script src="app.js?v=29"></script>
+    <script src="app.js?v=30"></script>
 </body>
 </html>
