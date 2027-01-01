@@ -121,7 +121,8 @@ function loadTrack(index) {
     isSwapping = true;
     
     // On ne change le src que si c'est vraiment une nouvelle chanson
-    if (audio.src !== track.url) {
+    const absoluteUrl = new URL(track.url, window.location.href).href;
+    if (audio.src !== absoluteUrl) {
         audio.src = track.url;
         audio.autoplay = isPlaying; // Aide certains navigateurs
     }

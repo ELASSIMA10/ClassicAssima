@@ -6,11 +6,11 @@
     <title>Classic Assima</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Graduate&family=Alex+Brush&display=swap" rel="stylesheet">
-    <link rel="manifest" href="manifest_v27.json">
+    <link rel="manifest" href="manifest_v28.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Assima">
-    <link rel="apple-touch-icon" href="bg.jpeg?v=27">
+    <link rel="apple-touch-icon" href="bg.jpeg?v=28">
 </head>
 <body>
     <div class="app-layout">
@@ -83,13 +83,24 @@
     
     <script>
         if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (navigator.serviceWorker.controller && navigator.onLine) {
+                    navigator.serviceWorker.controller.postMessage('CACHE_AUDIO');
+                }
+            });
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw_v27.js?v=27')
-                .then(registration => console.log('SW registered'))
+                navigator.serviceWorker.register('./sw_v28.js?v=28')
+                .then(() => navigator.serviceWorker.ready)
+                .then(registration => {
+                    if (registration.active && navigator.onLine) {
+                        registration.active.postMessage('CACHE_AUDIO');
+                    }
+                    console.log('SW registered');
+                })
                 .catch(err => console.log('SW failed', err));
             });
         }
     </script>
-    <script src="app.js?v=27"></script>
+    <script src="app.js?v=28"></script>
 </body>
 </html>
