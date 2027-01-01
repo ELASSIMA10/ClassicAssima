@@ -12,10 +12,8 @@ const urlsToCache = [
   "./Medina d'alger.mp3",
   "./El Assima - Café des sports  مقهى الرياضات ( Album Classic ).mp3",
   "./El Assima - Men Matar l’Matar ( Album Classic ) - El Assima.mp3",
-  "./El Assima - Defra دفرة - Abdelghani Yaddaden.mp3",
   "./El Assima - Sdaha Ma Yzoul  (Album Classic).mp3",
-  "./أرفد صباطك و أمشي - EL ASSIMA.mp3",
-  "./El Assima – بالاتحاد عاليين.mp4"
+  "./El Assima - L’belda w L’bled ( Album Classic ).mp3"
 ];
 
 self.addEventListener('install', event => {
